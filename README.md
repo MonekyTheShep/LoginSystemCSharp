@@ -21,21 +21,21 @@ Learn LINQ
 // initialise the file manager and read the existing data from json file
 FileManager fileManager = new FileManager("data.json", Directory.GetCurrentDirectory());
 var jsonData = JsonConvert.DeserializeObject<List<UserCredentials>>(fileManager.readFile());
-List<UserCredentials> __users = new List<UserCredentials>{};
+List<UserCredentials> users = new List<UserCredentials>{};
 if (jsonData != null)
 {
-    __users = jsonData;
+    users = jsonData;
 } 
         
 // test data
-HandleAuthentication session = new HandleAuthentication(__users);
+HandleAuthentication session = new HandleAuthentication(users);
 Console.Write(session.registerAttempt("user", "password") + "\n"); // True 
 Console.Write(session.loginAttempt("user", "password") + "\n"); // True
 
         
 // write data back to json file
-JsonParser __jsonParser = new JsonParser(session.users);
-fileManager.data = __jsonParser.serializeJson();
+JsonParser jsonParser = new JsonParser(session.users);
+fileManager.data = jsonParser.serializeJson();
 
 fileManager.writeFile();
 
